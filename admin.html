@@ -620,8 +620,27 @@ function shrink(file){ return new Promise(function(res,rej){
   img.onload=function(){ var m=1400, w=img.width, h=img.height, s=Math.min(1,m/Math.max(w,h));
     var c=document.createElement('canvas'); c.width=Math.round(w*s); c.height=Math.round(h*s);
     var x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(img,0,0,c.width,c.height);
-    URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg',0.8)) };
+    URL.revokeObjectURL(url); res(trimFrame(c).toDataURL('image/jpeg',0.8)) };
   img.onerror=function(){rej(new Error('Not an image'))}; img.src=url; }) }
+// Cut off plain white/black frames around a photo (borders added by photo-editing apps)
+function trimFrame(c){
+  var W=c.width, H=c.height, d=c.getContext('2d').getImageData(0,0,W,H).data;
+  function L(x,y){var i=(y*W+x)*4; return 0.299*d[i]+0.587*d[i+1]+0.114*d[i+2]}
+  function plain(get,from,to){var n=0,s=0,s2=0; for(var k=from;k<=to;k+=4){var v=get(k); s+=v; s2+=v*v; n++}
+    var m=s/n, sd=Math.sqrt(Math.max(0,s2/n-m*m)); return (m>225&&sd<14)||(m<45&&sd<18)}
+  var l=0,r=W-1,t=0,b=H-1,ch=true;
+  while(ch){ ch=false;
+    if(l<W*0.3&&plain(function(y){return L(l,y)},t,b)){l++;ch=true}
+    if(r>W*0.7&&plain(function(y){return L(r,y)},t,b)){r--;ch=true}
+    if(t<H*0.3&&plain(function(x){return L(x,t)},l,r)){t++;ch=true}
+    if(b>H*0.7&&plain(function(x){return L(x,b)},l,r)){b--;ch=true} }
+  if(!l&&!t&&r===W-1&&b===H-1) return c;
+  var p=Math.max(3,Math.round(Math.min(W,H)*0.012));
+  if(l)l+=p; if(t)t+=p; if(r<W-1)r-=p; if(b<H-1)b-=p;
+  if(r-l<W*0.4||b-t<H*0.4) return c; // safety: never cut most of the photo
+  var o=document.createElement('canvas'); o.width=r-l+1; o.height=b-t+1;
+  o.getContext('2d').drawImage(c,l,t,o.width,o.height,0,0,o.width,o.height); return o;
+}
 function saveProductForm(){
   if(uploading){toast('Wait for photos to finish uploading',true);return}
   var fd={}; $$('#p-form [name]').forEach(function(i){fd[i.name]=i.type==='checkbox'?i.checked:i.value});
