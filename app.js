@@ -14,7 +14,7 @@
   var PAGE = document.body.getAttribute('data-page');
 
   var state = {
-    products: [], byId: {}, categories: [], loaded: false,
+    products: [], byId: {}, categories: [], loaded: false, content: null,
     settings: { shipping_charge: 70, free_shipping_min: 500, upi_id: '', upi_name: 'Aurella Crochet', whatsapp: '917259309613' }
   };
 
@@ -52,6 +52,7 @@
       state.byId[p.id] = p;
       if (state.categories.indexOf(p.category) < 0) state.categories.push(p.category);
     });
+    if (data.content) state.content = data.content;
     if (data.settings) Object.keys(data.settings).forEach(function (k) {
       if (data.settings[k] !== '' && data.settings[k] != null) state.settings[k] = data.settings[k];
     });
@@ -75,7 +76,7 @@
         if (!data.ok) throw new Error(data.error || 'Could not load products');
         apply(data);
         state.loaded = true;
-        store(CACHE_KEY, { products: data.products, settings: data.settings });
+        store(CACHE_KEY, { products: data.products, settings: data.settings, content: data.content });
         renderAll();
       })
       .catch(function () {
@@ -118,8 +119,27 @@
       '<a class="atc-go" href="cart.html">Cart →</a>';
   }
 
+  var lastCount = null;
+  function floatingCart() {
+    var f = $('#floating-cart');
+    if (!f && PAGE !== 'cart') {
+      f = document.createElement('a');
+      f.id = 'floating-cart'; f.className = 'floating-cart'; f.href = 'cart.html'; f.hidden = true;
+      f.setAttribute('aria-label', 'View cart');
+      f.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg><span class="cart-badge">0</span>';
+      document.body.appendChild(f);
+    }
+    return f;
+  }
+
   function refreshCartUI() {
     var n = getCart().reduce(function (a, i) { return a + i.qty; }, 0);
+    var f = floatingCart();
+    if (f) {
+      f.hidden = !n;
+      if (lastCount !== null && n > lastCount) { f.classList.remove('bump'); void f.offsetWidth; f.classList.add('bump'); }
+    }
+    lastCount = n;
     $$('.cart-badge').forEach(function (b) { b.textContent = n; b.hidden = !n; });
     $$('.atc-control[data-id]').forEach(function (el) { el.innerHTML = atcHTML(el.getAttribute('data-id')); });
     if (PAGE === 'cart') renderCart();
@@ -477,13 +497,11 @@
     }
     var header = $('#site-header');
     window.addEventListener('scroll', function () { header.classList.toggle('scrolled', window.scrollY > 8); }, { passive: true });
-    $$('.faq-item').forEach(function (item) {
-      var q = $('.faq-question', item);
-      q.onclick = function () {
-        var open = item.classList.contains('open');
-        $$('.faq-item').forEach(function (o) { o.classList.remove('open'); $('.faq-question', o).setAttribute('aria-expanded', false); });
-        if (!open) { item.classList.add('open'); q.setAttribute('aria-expanded', true); }
-      };
+    document.addEventListener('click', function (e) {
+      var q = e.target.closest('.faq-question'); if (!q) return;
+      var item = q.closest('.faq-item'), open = item.classList.contains('open');
+      $$('.faq-item').forEach(function (o) { o.classList.remove('open'); $('.faq-question', o).setAttribute('aria-expanded', false); });
+      if (!open) { item.classList.add('open'); q.setAttribute('aria-expanded', true); }
     });
     $$('.browse-carousel-wrap').forEach(function (w) {
       var c = $('.browse-carousel', w);
@@ -500,14 +518,79 @@
     }
   }
 
+  /* ---------------- editable website content (from the OMS) ---------------- */
+  function shippingNote() {
+    var s = state.settings;
+    return Number(s.free_shipping_min) > 0
+      ? 'Shipping is ' + money(s.shipping_charge) + ', and free on orders above ' + money(s.free_shipping_min) + '.' : 'Shipping is free.';
+  }
+  function parseList(v) { if (Array.isArray(v)) return v; try { var a = JSON.parse(v || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function on(v) { return !(v === false || String(v).toLowerCase() === 'false'); }
+
+  function applyContent() {
+    var c = state.content;
+    if (!c) return;
+    // announcement bar (all pages)
+    var an = $('#announce');
+    if (an) { an.textContent = c.announcement || ''; an.hidden = !String(c.announcement || '').trim(); }
+    // simple text fields
+    $$('[data-c]').forEach(function (el) { var v = c[el.getAttribute('data-c')]; if (v != null && String(v).trim()) el.textContent = v; });
+    // contact links
+    var ig = String(c.instagram || '').replace(/^@/, '').replace(/^https?:\/\/(www\.)?instagram\.com\//, '').replace(/\/.*$/, '');
+    if (ig) {
+      $$('[data-ig]').forEach(function (a) { a.href = 'https://instagram.com/' + ig; });
+      $$('[data-ig-text]').forEach(function (el) { el.textContent = '@' + ig; });
+    }
+    if (c.email) {
+      $$('[data-email]').forEach(function (a) { a.href = 'mailto:' + c.email; });
+      $$('[data-email-text]').forEach(function (el) { el.textContent = c.email; });
+    }
+    if (PAGE !== 'home') return;
+    // images
+    var hi = safeUrl(c.hero_image); if (hi && !applyContent.heroSet) { $('#hero-img').src = hi; applyContent.heroSet = true; }
+    var ci = safeUrl(c.custom_image); if (ci) $('#custom-img').src = ci;
+    var ai = safeUrl(c.about_image);
+    if (ai) $('#about-visual').innerHTML = '<img src="' + esc(ai) + '" alt="' + esc(c.about_title || 'About us') + '" loading="lazy">';
+    // custom order bullet points
+    var pts = String(c.custom_points || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+    if (pts.length) $('#custom-list').innerHTML = pts.map(function (x) {
+      var m = x.match(/^(\p{Extended_Pictographic}\uFE0F?)\s*(.*)$/u);
+      return '<li>' + (m ? '<span aria-hidden="true">' + m[1] + '</span> ' + esc(m[2]) : esc(x)) + '</li>';
+    }).join('');
+    // about paragraphs
+    if (String(c.about_text || '').trim()) $('#about-body').innerHTML = String(c.about_text).split(/\n\s*\n/).map(function (para) {
+      return '<p>' + esc(para.trim()).replace(/\n/g, '<br>') + '</p>'; }).join('');
+    // FAQ
+    var faq = parseList(c.faq).filter(function (f) { return f && f.q; });
+    if (faq.length) $('#faq-list').innerHTML = faq.map(function (f) {
+      return '<div class="faq-item"><button class="faq-question" aria-expanded="false">' + esc(f.q) + '<span class="faq-icon" aria-hidden="true">+</span></button>' +
+        '<div class="faq-answer"><p>' + esc(f.a || '').replace('{shipping}', esc(shippingNote())).replace(/\n/g, '<br>') + '</p></div></div>';
+    }).join('');
+    // reviews (only real ones; hidden when empty)
+    var rv = parseList(c.reviews).filter(function (r) { return r && r.text; });
+    $('#reviews-grid').innerHTML = rv.map(function (r) {
+      var n = Math.max(1, Math.min(5, Number(r.stars) || 5));
+      return '<article class="review-card"><div class="stars" aria-label="' + n + ' out of 5 stars">' + '★★★★★'.slice(0, n) + '</div>' +
+        '<p>“' + esc(r.text) + '”</p><span class="reviewer">— ' + esc(r.name || 'Customer') + (r.city ? ', ' + esc(r.city) : '') + '</span></article>';
+    }).join('');
+    // section on/off
+    var map = { featured: 'show_featured', custom: 'show_custom', why: 'show_why', about: 'show_about', reviews: 'show_reviews', faq: 'show_faq', instagram: 'show_instagram', contact: 'show_contact' };
+    $$('[data-section]').forEach(function (sec) {
+      var k = sec.getAttribute('data-section');
+      var show = on(c[map[k]]) && (k !== 'reviews' || rv.length > 0);
+      sec.hidden = !show;
+      $$('a[href="#' + sec.id + '"], a[href="index.html#' + sec.id + '"]').forEach(function (a) { var li = a.closest('li'); if (li) li.hidden = !show; });
+    });
+  }
+
   function renderAll(msg) {
     // WhatsApp links follow the number saved in the OMS settings
     $$('[data-wa]').forEach(function (a) {
       a.href = waUrl(a.getAttribute('data-wa') || 'Hello Aurella Crochet,\nI am interested in your crochet products.');
     });
-    var sn = $('[data-shipping-note]'), s = state.settings;
-    if (sn) sn.textContent = Number(s.free_shipping_min) > 0
-      ? 'Shipping is ' + money(s.shipping_charge) + ', and free on orders above ' + money(s.free_shipping_min) + '.' : 'Shipping is free.';
+    var sn = $('[data-shipping-note]');
+    if (sn) sn.textContent = shippingNote();
+    applyContent();
     if (PAGE === 'home') renderHome(msg);
     if (PAGE === 'product') renderProduct(msg);
     if (PAGE === 'search') renderSearch();

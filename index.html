@@ -33,6 +33,7 @@
 </head>
 <body data-page="home">
 <a href="#main-content" class="skip-link">Skip to main content</a>
+<div class="announce" id="announce" hidden></div>
 <header class="site-header" id="site-header">
   <div class="container header-inner">
     <a href="#hero" class="logo">
@@ -74,10 +75,10 @@
     </div>
     <div class="container hero-inner">
       <div class="hero-copy">
-        <p class="eyebrow">🧶 Made stitch by stitch in India</p>
+        <p class="eyebrow" data-c="hero_eyebrow">🧶 Made stitch by stitch in India</p>
         <h1 class="hero-title">Aurella <em>Crochet</em></h1>
-        <p class="hero-tagline">Handmade with Heart, Crafted for You</p>
-        <p class="hero-text">Every bag, clip and cardigan here started as a single strand of yarn and a quiet evening of looping, counting and care. Small-batch, handmade crochet &mdash; for the people you love, and for you too.</p>
+        <p class="hero-tagline" data-c="hero_tagline">Handmade with Heart, Crafted for You</p>
+        <p class="hero-text" data-c="hero_text">Every bag, clip and cardigan here started as a single strand of yarn and a quiet evening of looping, counting and care. Small-batch, handmade crochet &mdash; for the people you love, and for you too.</p>
         <div class="hero-actions">
           <a href="#gallery" class="btn btn-primary">Shop the Collection</a>
           <a href="https://wa.me/917259309613?text=Hello%20Aurella%20Crochet%2C%0AI%20am%20interested%20in%20your%20crochet%20products." class="btn btn-secondary" target="_blank" rel="noopener" data-wa><svg class="icon-whatsapp" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 6.3A8.4 8.4 0 0 0 12 4a8.4 8.4 0 0 0-7.3 12.6L4 20l3.5-.9A8.4 8.4 0 0 0 12 20.4a8.4 8.4 0 0 0 8.4-8.4 8.4 8.4 0 0 0-2.8-5.7zm-5.6 12.8a7 7 0 0 1-3.6-1l-.3-.1-2.7.7.7-2.6-.2-.3a7 7 0 1 1 6.1 3.3zm3.8-5.2c-.2-.1-1.2-.6-1.4-.7-.2-.1-.3-.1-.5.1s-.6.7-.7.8-.3.2-.5.1a5.7 5.7 0 0 1-1.7-1 6.4 6.4 0 0 1-1.2-1.5c-.1-.2 0-.3.1-.4l.3-.4.2-.3a.4.4 0 0 0 0-.4c-.1-.1-.5-1.2-.7-1.7-.2-.4-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.9 2 4.7 4.7 0 0 0 1 2.5 10.7 10.7 0 0 0 4.1 3.6c.6.2 1 .4 1.4.5.6.2 1.1.1 1.5.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1z"/></svg> Ask on WhatsApp</a>
@@ -93,7 +94,7 @@
     <div class="section-divider" aria-hidden="true"><svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0 20 Q 30 0 60 20 T 120 20 T 180 20 T 240 20 T 300 20 T 360 20 T 420 20 T 480 20 T 540 20 T 600 20 T 660 20 T 720 20 T 780 20 T 840 20 T 900 20 T 960 20 T 1020 20 T 1080 20 T 1140 20 T 1200 20" /></svg></div>
   </section>
 
-  <section class="featured" id="collections">
+  <section class="featured" id="collections" data-section="featured">
     <div class="container">
       <p class="eyebrow center">Crowd favourites</p>
       <h2 class="section-title center">Featured Collections</h2>
@@ -112,14 +113,14 @@
     </div>
   </section>
 
-  <section class="custom-orders" id="custom-orders">
+  <section class="custom-orders" id="custom-orders" data-section="custom">
     <div class="section-divider flip" aria-hidden="true"><svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0 20 Q 30 0 60 20 T 120 20 T 180 20 T 240 20 T 300 20 T 360 20 T 420 20 T 480 20 T 540 20 T 600 20 T 660 20 T 720 20 T 780 20 T 840 20 T 900 20 T 960 20 T 1020 20 T 1080 20 T 1140 20 T 1200 20" /></svg></div>
     <div class="container custom-inner">
       <div class="custom-text">
         <p class="eyebrow">Made just for you</p>
-        <h2 class="section-title">Custom Crochet Orders</h2>
-        <p>Have a colour palette in mind, or a design you saw somewhere? We happily take custom requests &mdash; from a cardigan in your favourite shade to a keychain matching your best friend's initials.</p>
-        <ul class="custom-list">
+        <h2 class="section-title" data-c="custom_title">Custom Crochet Orders</h2>
+        <p data-c="custom_text">Have a colour palette in mind, or a design you saw somewhere? We happily take custom requests &mdash; from a cardigan in your favourite shade to a keychain matching your best friend's initials.</p>
+        <ul class="custom-list" id="custom-list">
           <li><span aria-hidden="true">🎨</span> Personalised colours, chosen by you</li>
           <li><span aria-hidden="true">✏️</span> Personalised designs &amp; patterns</li>
           <li><span aria-hidden="true">🧵</span> Every piece handmade on request</li>
@@ -128,12 +129,12 @@
         <a href="https://wa.me/917259309613?text=Hi%20Aurella%20Crochet%2C%20I%27d%20like%20a%20custom%20order." class="btn btn-primary" target="_blank" rel="noopener" data-wa="Hi Aurella Crochet, I'd like a custom order."><svg class="icon-whatsapp" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 6.3A8.4 8.4 0 0 0 12 4a8.4 8.4 0 0 0-7.3 12.6L4 20l3.5-.9A8.4 8.4 0 0 0 12 20.4a8.4 8.4 0 0 0 8.4-8.4 8.4 8.4 0 0 0-2.8-5.7zm-5.6 12.8a7 7 0 0 1-3.6-1l-.3-.1-2.7.7.7-2.6-.2-.3a7 7 0 1 1 6.1 3.3zm3.8-5.2c-.2-.1-1.2-.6-1.4-.7-.2-.1-.3-.1-.5.1s-.6.7-.7.8-.3.2-.5.1a5.7 5.7 0 0 1-1.7-1 6.4 6.4 0 0 1-1.2-1.5c-.1-.2 0-.3.1-.4l.3-.4.2-.3a.4.4 0 0 0 0-.4c-.1-.1-.5-1.2-.7-1.7-.2-.4-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.9 2 4.7 4.7 0 0 0 1 2.5 10.7 10.7 0 0 0 4.1 3.6c.6.2 1 .4 1.4.5.6.2 1.1.1 1.5.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1z"/></svg> Start a Custom Order</a>
       </div>
       <div class="custom-visual">
-        <img src="images/hero.jpg" alt="Handmade crochet bag" loading="lazy" width="1000" height="1000">
+        <img id="custom-img" src="images/hero.jpg" alt="Handmade crochet" loading="lazy" width="1000" height="1000">
       </div>
     </div>
   </section>
 
-  <section class="why-us" id="why-us">
+  <section class="why-us" id="why-us" data-section="why">
     <div class="container">
       <p class="eyebrow center">Our promise</p>
       <h2 class="section-title center">Why Aurella Crochet</h2>
@@ -148,29 +149,29 @@
     </div>
   </section>
 
-  <section class="about" id="about">
+  <section class="about" id="about" data-section="about">
     <div class="container about-inner">
-      <div class="about-visual">
-        <video width="700" height="875" autoplay muted loop playsinline preload="none" poster="images/about-poster.jpg">
+      <div class="about-visual" id="about-visual">
+        <video width="478" height="606" autoplay muted loop playsinline preload="none" poster="images/about-poster.jpg">
           <source src="images/about.mp4" type="video/mp4">
         </video>
       </div>
       <div class="about-text">
         <p class="eyebrow">Our story</p>
-        <h2 class="section-title">About Aurella Crochet</h2>
-        <p>Aurella Crochet began with a single hook, a ball of yarn, and a habit of turning quiet evenings into something beautiful. What started as a small creative outlet slowly grew into a passion &mdash; and that passion is now growing into a business.</p>
-        <p>Every piece carries a little of that original joy: watching a single strand become a bag, a clip, a gajra or a cardigan. We believe in quality over quantity, slow-made over fast fashion, and making sure whoever receives an Aurella piece feels how much thought went into it.</p>
+        <h2 class="section-title" data-c="about_title">About Aurella Crochet</h2>
+        <div id="about-body"><p>Aurella Crochet began with a single hook, a ball of yarn, and a habit of turning quiet evenings into something beautiful. What started as a small creative outlet slowly grew into a passion &mdash; and that passion is now growing into a business.</p>
+        <p>Every piece carries a little of that original joy: watching a single strand become a bag, a clip, a gajra or a cardigan. We believe in quality over quantity, slow-made over fast fashion, and making sure whoever receives an Aurella piece feels how much thought went into it.</p></div>
       </div>
     </div>
   </section>
 
   <!-- REVIEWS: hidden until you have real customer reviews.
        To show it: remove the word "hidden" below and replace the sample card. -->
-  <section class="reviews" id="reviews" hidden>
+  <section class="reviews" id="reviews" data-section="reviews" hidden>
     <div class="container">
       <p class="eyebrow center">Kind words</p>
       <h2 class="section-title center">Customer Reviews</h2>
-      <div class="reviews-grid">
+      <div class="reviews-grid" id="reviews-grid">
         <article class="review-card">
           <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
           <p>"Paste a real customer review here."</p>
@@ -180,11 +181,11 @@
     </div>
   </section>
 
-  <section class="faq" id="faq">
+  <section class="faq" id="faq" data-section="faq">
     <div class="container">
       <p class="eyebrow center">Good to know</p>
       <h2 class="section-title center">Frequently Asked Questions</h2>
-      <div class="faq-list">
+      <div class="faq-list" id="faq-list">
         <div class="faq-item"><button class="faq-question" aria-expanded="false">How do I place an order?<span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-answer"><p>Add products to your cart and check out &mdash; it takes a minute. You can pay by UPI or choose Cash on Delivery. Prefer chatting? Message us on WhatsApp.</p></div></div>
         <div class="faq-item"><button class="faq-question" aria-expanded="false">Do you take custom orders?<span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-answer"><p>Yes! Message us on WhatsApp with your colours, design and product, and we'll guide you through the rest.</p></div></div>
         <div class="faq-item"><button class="faq-question" aria-expanded="false">How long does delivery take?<span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-answer"><p>It depends on the product and whether it's made to order. We'll share an estimated timeline as soon as your order is confirmed.</p></div></div>
@@ -194,26 +195,26 @@
     </div>
   </section>
 
-  <section class="instagram" id="instagram">
+  <section class="instagram" id="instagram" data-section="instagram">
     <div class="container insta-inner">
       <p class="eyebrow center">Follow along</p>
-      <h2 class="section-title center">@aurella.crochet</h2>
+      <h2 class="section-title center" data-ig-text>@aurella.crochet</h2>
       <p class="section-subtitle center">New designs and behind-the-scenes, first on Instagram.</p>
       <div class="insta-grid" id="insta-grid">
-        <div class="insta-item insta-cta"><a href="https://instagram.com/aurella.crochet" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c2.7 0 3 0 4.1.06 1.1.06 1.8.22 2.4.47.7.27 1.2.62 1.7 1.13.5.5.86 1 1.13 1.7.25.66.41 1.3.47 2.4C21.94 9 22 9.3 22 12s0 3-.06 4.1c-.06 1.1-.22 1.8-.47 2.4a4.6 4.6 0 0 1-1.13 1.7c-.5.5-1 .86-1.7 1.13-.66.25-1.3.41-2.4.47C15 21.94 14.7 22 12 22s-3 0-4.1-.06c-1.1-.06-1.8-.22-2.4-.47a4.6 4.6 0 0 1-1.7-1.13 4.6 4.6 0 0 1-1.13-1.7c-.25-.66-.41-1.3-.47-2.4C2.06 15 2 14.7 2 12s0-3 .06-4.1c.06-1.1.22-1.8.47-2.4.27-.7.62-1.2 1.13-1.7.5-.5 1-.86 1.7-1.13.66-.25 1.3-.41 2.4-.47C9 2.06 9.3 2 12 2zm0 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 1.8a3.2 3.2 0 1 1 0 6.4 3.2 3.2 0 0 1 0-6.4zm5.4-2.4a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg><span>Follow Us</span></a></div>
+        <div class="insta-item insta-cta"><a href="https://instagram.com/aurella.crochet" data-ig target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c2.7 0 3 0 4.1.06 1.1.06 1.8.22 2.4.47.7.27 1.2.62 1.7 1.13.5.5.86 1 1.13 1.7.25.66.41 1.3.47 2.4C21.94 9 22 9.3 22 12s0 3-.06 4.1c-.06 1.1-.22 1.8-.47 2.4a4.6 4.6 0 0 1-1.13 1.7c-.5.5-1 .86-1.7 1.13-.66.25-1.3.41-2.4.47C15 21.94 14.7 22 12 22s-3 0-4.1-.06c-1.1-.06-1.8-.22-2.4-.47a4.6 4.6 0 0 1-1.7-1.13 4.6 4.6 0 0 1-1.13-1.7c-.25-.66-.41-1.3-.47-2.4C2.06 15 2 14.7 2 12s0-3 .06-4.1c.06-1.1.22-1.8.47-2.4.27-.7.62-1.2 1.13-1.7.5-.5 1-.86 1.7-1.13.66-.25 1.3-.41 2.4-.47C9 2.06 9.3 2 12 2zm0 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 1.8a3.2 3.2 0 1 1 0 6.4 3.2 3.2 0 0 1 0-6.4zm5.4-2.4a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg><span>Follow Us</span></a></div>
       </div>
     </div>
   </section>
 
-  <section class="contact" id="contact">
+  <section class="contact" id="contact" data-section="contact">
     <div class="container">
       <p class="eyebrow center">Let's talk</p>
       <h2 class="section-title center">Get In Touch</h2>
       <p class="section-subtitle center">Questions, custom ideas, or just want to say hi? We'd love to hear from you.</p>
       <div class="contact-grid">
         <a class="contact-card" href="https://wa.me/917259309613?text=Hello%20Aurella%20Crochet%2C%0AI%20am%20interested%20in%20your%20crochet%20products." target="_blank" rel="noopener" data-wa><svg class="icon-whatsapp" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 6.3A8.4 8.4 0 0 0 12 4a8.4 8.4 0 0 0-7.3 12.6L4 20l3.5-.9A8.4 8.4 0 0 0 12 20.4a8.4 8.4 0 0 0 8.4-8.4 8.4 8.4 0 0 0-2.8-5.7zm-5.6 12.8a7 7 0 0 1-3.6-1l-.3-.1-2.7.7.7-2.6-.2-.3a7 7 0 1 1 6.1 3.3zm3.8-5.2c-.2-.1-1.2-.6-1.4-.7-.2-.1-.3-.1-.5.1s-.6.7-.7.8-.3.2-.5.1a5.7 5.7 0 0 1-1.7-1 6.4 6.4 0 0 1-1.2-1.5c-.1-.2 0-.3.1-.4l.3-.4.2-.3a.4.4 0 0 0 0-.4c-.1-.1-.5-1.2-.7-1.7-.2-.4-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.9 2 4.7 4.7 0 0 0 1 2.5 10.7 10.7 0 0 0 4.1 3.6c.6.2 1 .4 1.4.5.6.2 1.1.1 1.5.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1z"/></svg><h3>WhatsApp</h3><p>+91 72593 09613</p></a>
-        <a class="contact-card" href="https://instagram.com/aurella.crochet" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c2.7 0 3 0 4.1.06 1.1.06 1.8.22 2.4.47.7.27 1.2.62 1.7 1.13.5.5.86 1 1.13 1.7.25.66.41 1.3.47 2.4C21.94 9 22 9.3 22 12s0 3-.06 4.1c-.06 1.1-.22 1.8-.47 2.4a4.6 4.6 0 0 1-1.13 1.7c-.5.5-1 .86-1.7 1.13-.66.25-1.3.41-2.4.47C15 21.94 14.7 22 12 22s-3 0-4.1-.06c-1.1-.06-1.8-.22-2.4-.47a4.6 4.6 0 0 1-1.7-1.13 4.6 4.6 0 0 1-1.13-1.7c-.25-.66-.41-1.3-.47-2.4C2.06 15 2 14.7 2 12s0-3 .06-4.1c.06-1.1.22-1.8.47-2.4.27-.7.62-1.2 1.13-1.7.5-.5 1-.86 1.7-1.13.66-.25 1.3-.41 2.4-.47C9 2.06 9.3 2 12 2zm0 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 1.8a3.2 3.2 0 1 1 0 6.4 3.2 3.2 0 0 1 0-6.4zm5.4-2.4a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg><h3>Instagram</h3><p>@aurella.crochet</p></a>
-        <a class="contact-card" href="mailto:aurellacrochets@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.4L4.2 7H19.8L12 12.4zM3 8.4V18h18V8.4l-9 6-9-6z"/></svg><h3>Email</h3><p>aurellacrochets@gmail.com</p></a>
+        <a class="contact-card" href="https://instagram.com/aurella.crochet" data-ig target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c2.7 0 3 0 4.1.06 1.1.06 1.8.22 2.4.47.7.27 1.2.62 1.7 1.13.5.5.86 1 1.13 1.7.25.66.41 1.3.47 2.4C21.94 9 22 9.3 22 12s0 3-.06 4.1c-.06 1.1-.22 1.8-.47 2.4a4.6 4.6 0 0 1-1.13 1.7c-.5.5-1 .86-1.7 1.13-.66.25-1.3.41-2.4.47C15 21.94 14.7 22 12 22s-3 0-4.1-.06c-1.1-.06-1.8-.22-2.4-.47a4.6 4.6 0 0 1-1.7-1.13 4.6 4.6 0 0 1-1.13-1.7c-.25-.66-.41-1.3-.47-2.4C2.06 15 2 14.7 2 12s0-3 .06-4.1c.06-1.1.22-1.8.47-2.4.27-.7.62-1.2 1.13-1.7.5-.5 1-.86 1.7-1.13.66-.25 1.3-.41 2.4-.47C9 2.06 9.3 2 12 2zm0 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 1.8a3.2 3.2 0 1 1 0 6.4 3.2 3.2 0 0 1 0-6.4zm5.4-2.4a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg><h3>Instagram</h3><p data-ig-text>@aurella.crochet</p></a>
+        <a class="contact-card" href="mailto:aurellacrochets@gmail.com" data-email><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.4L4.2 7H19.8L12 12.4zM3 8.4V18h18V8.4l-9 6-9-6z"/></svg><h3>Email</h3><p data-email-text>aurellacrochets@gmail.com</p></a>
       </div>
     </div>
   </section>
@@ -238,8 +239,8 @@
       <h4>Connect</h4>
       <div class="footer-social-icons">
         <a href="https://wa.me/917259309613?text=Hello%20Aurella%20Crochet%2C%0AI%20am%20interested%20in%20your%20crochet%20products." target="_blank" rel="noopener" aria-label="WhatsApp" data-wa><svg class="icon-whatsapp" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 6.3A8.4 8.4 0 0 0 12 4a8.4 8.4 0 0 0-7.3 12.6L4 20l3.5-.9A8.4 8.4 0 0 0 12 20.4a8.4 8.4 0 0 0 8.4-8.4 8.4 8.4 0 0 0-2.8-5.7zm-5.6 12.8a7 7 0 0 1-3.6-1l-.3-.1-2.7.7.7-2.6-.2-.3a7 7 0 1 1 6.1 3.3zm3.8-5.2c-.2-.1-1.2-.6-1.4-.7-.2-.1-.3-.1-.5.1s-.6.7-.7.8-.3.2-.5.1a5.7 5.7 0 0 1-1.7-1 6.4 6.4 0 0 1-1.2-1.5c-.1-.2 0-.3.1-.4l.3-.4.2-.3a.4.4 0 0 0 0-.4c-.1-.1-.5-1.2-.7-1.7-.2-.4-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.9 2 4.7 4.7 0 0 0 1 2.5 10.7 10.7 0 0 0 4.1 3.6c.6.2 1 .4 1.4.5.6.2 1.1.1 1.5.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1z"/></svg></a>
-        <a href="https://instagram.com/aurella.crochet" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c2.7 0 3 0 4.1.06 1.1.06 1.8.22 2.4.47.7.27 1.2.62 1.7 1.13.5.5.86 1 1.13 1.7.25.66.41 1.3.47 2.4C21.94 9 22 9.3 22 12s0 3-.06 4.1c-.06 1.1-.22 1.8-.47 2.4a4.6 4.6 0 0 1-1.13 1.7c-.5.5-1 .86-1.7 1.13-.66.25-1.3.41-2.4.47C15 21.94 14.7 22 12 22s-3 0-4.1-.06c-1.1-.06-1.8-.22-2.4-.47a4.6 4.6 0 0 1-1.7-1.13 4.6 4.6 0 0 1-1.13-1.7c-.25-.66-.41-1.3-.47-2.4C2.06 15 2 14.7 2 12s0-3 .06-4.1c.06-1.1.22-1.8.47-2.4.27-.7.62-1.2 1.13-1.7.5-.5 1-.86 1.7-1.13.66-.25 1.3-.41 2.4-.47C9 2.06 9.3 2 12 2zm0 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 1.8a3.2 3.2 0 1 1 0 6.4 3.2 3.2 0 0 1 0-6.4zm5.4-2.4a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg></a>
-        <a href="mailto:aurellacrochets@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.4L4.2 7H19.8L12 12.4zM3 8.4V18h18V8.4l-9 6-9-6z"/></svg></a>
+        <a href="https://instagram.com/aurella.crochet" data-ig target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c2.7 0 3 0 4.1.06 1.1.06 1.8.22 2.4.47.7.27 1.2.62 1.7 1.13.5.5.86 1 1.13 1.7.25.66.41 1.3.47 2.4C21.94 9 22 9.3 22 12s0 3-.06 4.1c-.06 1.1-.22 1.8-.47 2.4a4.6 4.6 0 0 1-1.13 1.7c-.5.5-1 .86-1.7 1.13-.66.25-1.3.41-2.4.47C15 21.94 14.7 22 12 22s-3 0-4.1-.06c-1.1-.06-1.8-.22-2.4-.47a4.6 4.6 0 0 1-1.7-1.13 4.6 4.6 0 0 1-1.13-1.7c-.25-.66-.41-1.3-.47-2.4C2.06 15 2 14.7 2 12s0-3 .06-4.1c.06-1.1.22-1.8.47-2.4.27-.7.62-1.2 1.13-1.7.5-.5 1-.86 1.7-1.13.66-.25 1.3-.41 2.4-.47C9 2.06 9.3 2 12 2zm0 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 1.8a3.2 3.2 0 1 1 0 6.4 3.2 3.2 0 0 1 0-6.4zm5.4-2.4a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg></a>
+        <a href="mailto:aurellacrochets@gmail.com" data-email aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.4L4.2 7H19.8L12 12.4zM3 8.4V18h18V8.4l-9 6-9-6z"/></svg></a>
       </div>
     </div>
   </div>

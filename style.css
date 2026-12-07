@@ -1974,3 +1974,34 @@ a.hero-frame { display: block; }
 .hero-frame img { display: block; }
 /* Header WhatsApp button only on wide screens (floating button covers the rest) */
 @media (max-width: 1439px) { .nav-cta { display: none !important; } }
+
+/* Floating cart button — appears once something is in the cart, sits above WhatsApp */
+.floating-cart {
+  position: fixed; right: 1.5rem; bottom: calc(1.5rem + 58px + 14px); z-index: 91;
+  width: 54px; height: 54px; border-radius: 50%;
+  background: var(--brown-deep); color: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 22px rgba(110, 71, 42, 0.35);
+  transition: transform var(--transition);
+}
+.floating-cart:hover { transform: scale(1.06); }
+.floating-cart svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.floating-cart .cart-badge {
+  top: -2px; right: -2px; width: 22px; height: 22px; font-size: 11px;
+  background: var(--pink-deep); border: 2px solid var(--white);
+}
+.floating-cart.bump { animation: cartBump 0.45s ease; }
+@keyframes cartBump { 0% { transform: scale(1); } 40% { transform: scale(1.22); } 100% { transform: scale(1); } }
+.cart-toast { bottom: 150px; }
+
+/* Mobile overflow fix: the About video must shrink like images do */
+video { max-width: 100%; height: auto; display: block; }
+.about-visual video { width: 100%; border-radius: var(--radius-lg); box-shadow: var(--shadow-soft); object-fit: cover; }
+body { overflow-x: clip; }
+
+/* Announcement bar (text set in OMS → Website) */
+.announce {
+  background: var(--brown-deep); color: var(--cream); text-align: center;
+  font-size: 0.85rem; font-weight: 700; padding: 0.5rem 1rem; line-height: 1.4;
+}
+.about-visual img { width: 100%; border-radius: var(--radius-lg); box-shadow: var(--shadow-soft); aspect-ratio: 4 / 5; object-fit: cover; }
