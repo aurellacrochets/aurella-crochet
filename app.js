@@ -169,16 +169,59 @@
 
   /* ---------------- product cards ---------------- */
   function cardHTML(p) {
-    var n = imgs(p).length;
+    var list = imgs(p), n = list.length;
     return '<article class="product-card" id="p-' + esc(p.id) + '">' +
-      '<a class="product-img" href="' + link(p) + '">' +
-        '<img src="' + esc(firstImg(p)) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async" width="600" height="600">' +
-        (n > 1 ? '<span class="img-count">' + n + ' photos</span>' : '') +
+      '<a class="product-img" href="' + link(p) + '"' + (n > 1 ? ' data-imgs="' + esc(JSON.stringify(list.slice(0, 6))) + '"' : '') + '>' +
+        '<img src="' + esc(list[0]) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async" width="600" height="800">' +
+        (n > 1 ? '<span class="card-dots">' + list.slice(0, 6).map(function (_, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + '</span>' : '') +
       '</a>' +
       '<a href="' + link(p) + '" class="product-card-link"><h4>' + esc(p.name) + '</h4></a>' +
       '<span class="price">' + (p.price ? money(p.price) : 'Price on request') + '</span>' +
       '<div class="product-card-actions"><div class="atc-control" data-id="' + esc(p.id) + '">' + atcHTML(p.id) + '</div></div>' +
     '</article>';
+  }
+
+  /* ---------------- auto-rotating card photos ---------------- */
+  var cycleSeen = typeof WeakSet !== 'undefined' ? new WeakSet() : null, visible = [], cycleIO = null, cycleTimer = null;
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function initCycles() {
+    if (reduceMotion || !('IntersectionObserver' in window)) return;
+    if (!cycleIO) cycleIO = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var i = visible.indexOf(e.target);
+        if (e.isIntersecting && i < 0) visible.push(e.target);
+        if (!e.isIntersecting && i >= 0) visible.splice(i, 1);
+      });
+    }, { threshold: 0.5 });
+    visible = visible.filter(function (el) { return document.body.contains(el); });
+    $$('[data-imgs]').forEach(function (el) {
+      if (cycleSeen && cycleSeen.has(el)) return;
+      if (cycleSeen) cycleSeen.add(el);
+      el.addEventListener('mouseenter', function () { el._pause = true; });
+      el.addEventListener('mouseleave', function () { el._pause = false; });
+      cycleIO.observe(el);
+    });
+    if (!cycleTimer) cycleTimer = setInterval(function () {
+      if (document.hidden) return;
+      visible.forEach(function (el, k) {
+        if (el._pause || el._busy) return;
+        // stagger so cards don't all change at the same moment
+        setTimeout(function () { stepCard(el); }, k * 350);
+      });
+    }, 3200);
+  }
+  function stepCard(el) {
+    var list; try { list = JSON.parse(el.getAttribute('data-imgs')); } catch (e) { return; }
+    var img = el.querySelector('img'), i = ((el._i || 0) + 1) % list.length, pre = new Image();
+    el._busy = true;
+    pre.onload = pre.onerror = function () {
+      img.style.opacity = 0;
+      setTimeout(function () {
+        img.src = list[i]; img.style.opacity = 1; el._i = i; el._busy = false;
+        $$('.card-dots i', el).forEach(function (d, j) { d.classList.toggle('on', j === i); });
+      }, 300);
+    };
+    pre.src = list[i];
   }
 
   /* ---------------- home page ---------------- */
@@ -226,6 +269,7 @@
       ig.classList.toggle('insta-grid--solo', !photos.length);
     }
     startHero();
+    initCycles();
   }
 
   function showTab(c) {
@@ -285,6 +329,8 @@
 
     // gallery
     var list = imgs(p), cur = 0, main = $('#pdp-main-img');
+    clearInterval(renderProduct.timer);
+    function user(i) { clearInterval(renderProduct.timer); go(i); }
     function go(i) {
       cur = (i + list.length) % list.length;
       main.src = list[cur]; main.alt = p.name + ' — photo ' + (cur + 1);
@@ -292,14 +338,15 @@
     }
     $('#pdp-thumbs').innerHTML = list.length > 1 ? list.map(function (s, k) {
       return '<button class="pdp-thumb" data-k="' + k + '" aria-label="Photo ' + (k + 1) + '"><img src="' + esc(s) + '" alt="" loading="lazy"></button>'; }).join('') : '';
-    $$('.pdp-thumb').forEach(function (t) { t.onclick = function () { go(Number(t.getAttribute('data-k'))); }; });
+    $$('.pdp-thumb').forEach(function (t) { t.onclick = function () { user(Number(t.getAttribute('data-k'))); }; });
     $('#pdp-prev').hidden = $('#pdp-next').hidden = list.length < 2;
-    $('#pdp-prev').onclick = function () { go(cur - 1); };
-    $('#pdp-next').onclick = function () { go(cur + 1); };
+    $('#pdp-prev').onclick = function () { user(cur - 1); };
+    $('#pdp-next').onclick = function () { user(cur + 1); };
     var sx = 0, wrap = main.parentElement;
     wrap.ontouchstart = function (e) { sx = e.changedTouches[0].clientX; };
-    wrap.ontouchend = function (e) { var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1)); };
+    wrap.ontouchend = function (e) { var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) user(cur + (dx < 0 ? 1 : -1)); };
     go(0);
+    if (list.length > 1 && !reduceMotion) renderProduct.timer = setInterval(function () { if (!document.hidden) go(cur + 1); }, 3500);
 
     // SEO structured data
     var ld = $('#product-ld') || document.head.appendChild(Object.assign(document.createElement('script'), { id: 'product-ld', type: 'application/ld+json' }));
@@ -360,6 +407,7 @@
     note.hidden = !!res.length || !state.loaded;
     if (!res.length && state.loaded) { note.textContent = 'No exact match — here are some favourites'; res = state.products.slice(0, 8); }
     grid.innerHTML = res.map(cardHTML).join('');
+    initCycles();
   }
 
   /* ---------------- cart + checkout ---------------- */
