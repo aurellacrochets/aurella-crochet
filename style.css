@@ -2019,3 +2019,11 @@ body { overflow-x: clip; }
 }
 .card-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 254, 251, 0.6); transition: background 0.3s, transform 0.3s; }
 .card-dots i.on { background: #fff; transform: scale(1.3); }
+
+/* Instagram strip: portrait tiles, centred whatever the number of photos */
+.insta-grid { display: flex !important; flex-wrap: wrap; justify-content: center; gap: 0.8rem; }
+.insta-item { flex: 0 0 calc((100% - 5 * 0.8rem) / 6); aspect-ratio: 3 / 4 !important; }
+.insta-item img { width: 100%; height: 100%; object-fit: cover; }
+.insta-grid--solo .insta-item { flex-basis: 200px; }
+@media (max-width: 1000px) { .insta-item { flex-basis: calc((100% - 2 * 0.8rem) / 3); } }
+@media (max-width: 640px)  { .insta-item { flex-basis: calc((100% - 0.8rem) / 2); } }
