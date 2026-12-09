@@ -286,6 +286,7 @@ table.list{width:100%;border-collapse:collapse;background:var(--white);border:1p
           </div>
           <div class="flog" id="f-log"></div>
         </div>
+        <div class="filters"><input class="search" id="f-q" type="search" placeholder="Search files… (e.g. style, images, .js)"><span class="small muted" id="f-count"></span></div>
         <div id="f-list"></div>
       </div>
     </section>
@@ -713,13 +714,18 @@ function loadFiles(){
   call('ghFiles').then(function(j){ FILES=j.files; drawFiles() }).catch(function(er){ $('#f-list').innerHTML='<div class="err">'+esc(er.message)+'</div>' });
 }
 function drawFiles(){
-  $('#f-list').innerHTML='<table class="list"><thead><tr><th>File</th><th>Size</th><th></th></tr></thead><tbody>'+FILES.map(function(f){
+  var q=($('#f-q').value||'').trim().toLowerCase();
+  var shown=FILES.filter(function(f){return !q||f.path.toLowerCase().indexOf(q)>=0});
+  $('#f-count').textContent=q?shown.length+' of '+FILES.length+' files':FILES.length+' files';
+  if(!shown.length){ $('#f-list').innerHTML='<div class="empty">No files match “'+esc(q)+'”.</div>'; return }
+  $('#f-list').innerHTML='<table class="list"><thead><tr><th>File</th><th>Size</th><th></th></tr></thead><tbody>'+shown.map(function(f){
     return '<tr><td class="path">'+esc(f.path)+'</td><td class="small muted">'+kb(f.size)+'</td><td style="text-align:right;white-space:nowrap">'+
       (TEXT_EXT.test(f.path)&&f.size<1048576?'<button class="btn ghost sm" data-fedit="'+esc(f.path)+'">Edit</button> ':'')+
       '<button class="btn ghost sm" data-frep="'+esc(f.path)+'">Replace</button></td></tr>'}).join('')+'</tbody></table>'+
-    '<div class="mob-list">'+FILES.map(function(f){return '<div class="ocard"><div class="r1"><span class="small" style="word-break:break-all">'+esc(f.path)+'</span><span class="small muted">'+kb(f.size)+'</span></div><div class="btnrow" style="margin-top:8px">'+
+    '<div class="mob-list">'+shown.map(function(f){return '<div class="ocard"><div class="r1"><span class="small" style="word-break:break-all">'+esc(f.path)+'</span><span class="small muted">'+kb(f.size)+'</span></div><div class="btnrow" style="margin-top:8px">'+
       (TEXT_EXT.test(f.path)&&f.size<1048576?'<button class="btn ghost sm" data-fedit="'+esc(f.path)+'">Edit</button>':'')+'<button class="btn ghost sm" data-frep="'+esc(f.path)+'">Replace</button></div></div>'}).join('')+'</div>';
 }
+$('#f-q').oninput=drawFiles;
 $('#f-reload').onclick=function(){ if(D.github) loadFiles(); else refresh().then(openFiles) };
 function fileToB64(file){ return new Promise(function(res,rej){ var r=new FileReader(); r.onload=function(){res(String(r.result).split(',')[1]||'')}; r.onerror=rej; r.readAsDataURL(file) }) }
 function textToB64(t){ var bytes=new TextEncoder().encode(t), s=''; for(var i=0;i<bytes.length;i+=0x8000) s+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000)); return btoa(s) }
